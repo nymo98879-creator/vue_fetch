@@ -4,19 +4,27 @@ import { defineStore } from "pinia";
 
 const ProductStore = defineStore('products', {
     state:()=>({
-        products: [] // product from api 
+        products: [] ,// product from api 
+        product: null,
+        search: ''
     }),
     getters:{
-        // 
+        // search product
+        filterproduct: (state)=>{
+            return state.products.filter((product)=>(
+                product.title.toLowerCase().includes((state.search || '').toLowerCase())
+            ))  
+        }
     },
     actions:{
-        async fetchProducts(){
-            const respone = await axios.get('https://fakestoreapi.com/products')
-            this.products = respone.data 
+        async fetchProducts() {
+            const response = await axios.get('https://fakestoreapi.com/products')
+            this.products = response.data // array ✔
         },
-        async fetchProductById(id){
-            const respone = await axios.get(`https://fakestoreapi.com/products/${id}`)
-            this.products = respone.data
+
+        async fetchProductById(id) {
+            const response = await axios.get(`https://fakestoreapi.com/products/${id}`)
+            this.product = response.data // single object ✔
         }
     }
 
