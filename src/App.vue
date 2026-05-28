@@ -10,5 +10,5 @@ import Nav from './components/Nav.vue';
   <Nav/>
   <router-view></router-view>
   <Footer/>
- </main>
+ </main>    
 </template>
